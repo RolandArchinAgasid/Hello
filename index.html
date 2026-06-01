@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hello There</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f5f0e8;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .page {
+      width: 600px;
+      min-height: 420px;
+      background: #f5f0e8;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem 1rem;
+    }
+
+    /* ── LEFT FLOWER (Blue Rose) ── */
+    .flower-left {
+      position: absolute;
+      left: 20px;
+      bottom: 60px;
+      width: 120px;
+      opacity: 0.92;
+    }
+
+    /* ── RIGHT FLOWER (Pink Rose) ── */
+    .flower-right {
+      position: absolute;
+      right: 20px;
+      bottom: 60px;
+      width: 115px;
+      opacity: 0.92;
+    }
+
+    .cat {
+      font-size: 42px;
+      margin-bottom: 4px;
+      animation: bounce 2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+
+    .hello-text {
+      font-family: 'Caveat', cursive;
+      font-size: 54px;
+      font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1.1;
+    }
+
+    .underline-accent {
+      width: 36px;
+      height: 4px;
+      background: #c0392b;
+      border-radius: 2px;
+      margin: 6px auto 16px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #888;
+      letter-spacing: 0.03em;
+      margin-bottom: 24px;
+    }
+
+    .yes-btn {
+      background: transparent;
+      border: 1.5px solid #1a1a1a;
+      border-radius: 30px;
+      padding: 10px 36px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      color: #1a1a1a;
+      transition: background 0.2s, color 0.2s, transform 0.1s;
+    }
+
+    .yes-btn:hover  { background: #1a1a1a; color: #f5f0e8; transform: scale(1.04); }
+    .yes-btn:active { transform: scale(0.97); }
+
+    /* ── VIDEO OVERLAY ── */
+    .video-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      animation: fadein 0.3s ease;
+    }
+
+    .video-overlay.active { display: flex; }
+
+    .video-box {
+      position: relative;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      max-width: 90vw;
+      max-height: 80vh;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .video-box video {
+      display: block;
+      max-width: 90vw;
+      max-height: 78vh;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .close-btn:hover { background: rgba(255,255,255,0.3); }
+
+    @keyframes fadein {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- LEFT: Blue Rose -->
+  <div class="flower-left">
+    <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="60" cy="130" rx="6" ry="30" fill="#5a7a3a"/>
+      <ellipse cx="60" cy="105" rx="22" ry="14" fill="#6b8f42" transform="rotate(-20 60 105)"/>
+      <ellipse cx="60" cy="105" rx="22" ry="14" fill="#7aa048" transform="rotate(20 60 105)"/>
+      <circle cx="60" cy="72" r="28" fill="#1a4a8a"/>
+      <circle cx="60" cy="72" r="20" fill="#2060aa"/>
+      <ellipse cx="42" cy="60" rx="14" ry="20" fill="#3070bb" transform="rotate(-30 42 60)"/>
+      <ellipse cx="78" cy="60" rx="14" ry="20" fill="#3070bb" transform="rotate(30 78 60)"/>
+      <ellipse cx="55" cy="48" rx="12" ry="18" fill="#4a85cc" transform="rotate(-10 55 48)"/>
+      <ellipse cx="65" cy="48" rx="12" ry="18" fill="#4a85cc" transform="rotate(10 65 48)"/>
+      <circle cx="60" cy="68" r="10" fill="#1a4a8a"/>
+    </svg>
+  </div>
+
+  <!-- RIGHT: Pink Rose -->
+  <div class="flower-right">
+    <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="60" cy="130" rx="6" ry="30" fill="#5a7a3a"/>
+      <ellipse cx="60" cy="108" rx="20" ry="12" fill="#6b8f42" transform="rotate(-15 60 108)"/>
+      <circle cx="60" cy="72" r="28" fill="#d63f8a"/>
+      <circle cx="60" cy="72" r="20" fill="#e055a0"/>
+      <ellipse cx="60" cy="45" rx="16" ry="26" fill="#e86ab0" transform="rotate(-5 60 45)"/>
+      <ellipse cx="38" cy="58" rx="14" ry="22" fill="#dd5599" transform="rotate(-35 38 58)"/>
+      <ellipse cx="82" cy="58" rx="14" ry="22" fill="#dd5599" transform="rotate(35 82 58)"/>
+      <ellipse cx="45" cy="78" rx="14" ry="20" fill="#e86ab0" transform="rotate(20 45 78)"/>
+      <ellipse cx="75" cy="78" rx="14" ry="20" fill="#e86ab0" transform="rotate(-20 75 78)"/>
+      <circle cx="60" cy="65" r="12" fill="#c03080"/>
+    </svg>
+  </div>
+
+  <div class="cat">🐱</div>
+  <h1 class="hello-text">Hello Jessa Gising ka pa?</h1>
+  <div class="underline-accent"></div>
+  <p class="subtitle">See this muna ohh</p>
+  <button class="yes-btn" onclick="openVideo()">Click mo this</button>
+
+</div>
+
+<!-- VIDEO OVERLAY -->
+<div class="video-overlay" id="videoOverlay" onclick="closeOnBackdrop(event)">
+  <div class="video-box">
+    <button class="close-btn" onclick="closeVideo()">✕</button>
+    <!--
+      ╔══════════════════════════════════════════════════╗
+      ║  REPLACE  "your-video.mp4"  with your video     ║
+      ║  filename, then place the file in the same       ║
+      ║  folder as this HTML file.                       ║
+      ╚══════════════════════════════════════════════════╝
+    -->
+    <video id="giftVideo" controls autoplay>
+      <source src="./video/ssstik.io_@jiny_ai.art_1780319029914.mp4" type="video/mp4"/>
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</div>
+
+<script>
+  function openVideo() {
+    document.getElementById('videoOverlay').classList.add('active');
+    document.getElementById('giftVideo').play();
+  }
+
+  function closeVideo() {
+    document.getElementById('videoOverlay').classList.remove('active');
+    const v = document.getElementById('giftVideo');
+    v.pause();
+    v.currentTime = 0;
+  }
+
+  function closeOnBackdrop(e) {
+    if (e.target === document.getElementById('videoOverlay')) closeVideo();
+  }
+</script>
+
+</body>
+</html>
